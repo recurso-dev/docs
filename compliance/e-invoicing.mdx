@@ -159,7 +159,7 @@ If a submission fails (network error, IRP downtime, validation issue), retry it 
 
 <CodeGroup>
 ```typescript Node
-const result = await recurso.invoices.einvoice.retry('inv_001');
+const result = await recurso.invoices.retryEInvoice('inv_001');
 
 console.log(result.data);    // Updated e-invoice object
 console.log(result.message); // "E-invoice resubmitted successfully"
@@ -181,7 +181,7 @@ E-invoices can be canceled within 24 hours of generation on the IRP. You must pr
 
 <CodeGroup>
 ```typescript Node
-await recurso.invoices.einvoice.cancel('inv_001', {
+await recurso.invoices.cancelEInvoice('inv_001', {
   cancel_code: 1,
   reason: 'Duplicate invoice generated in error'
 });

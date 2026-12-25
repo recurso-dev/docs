@@ -28,13 +28,15 @@ description: "Payments, accounting, tax, CRM, storage, and automation around Rec
 provider's documented API but not yet certified against a live sandbox
 account. Experimental integrations log their status at boot.
 
-**Per-workspace vs operator-level.** Payment gateways, accounting, SSO, and the
-GST/e-invoicing config are **per-workspace** — connect them from the dashboard
+**Per-workspace vs operator-level.** Payment gateways (Stripe, Razorpay, and
+GoCardless), accounting, SSO, and the GST/e-invoicing config are
+**per-workspace** — connect them from the dashboard
 ([Integrations](/dashboard/integrations), [Settings](/dashboard/settings),
 [Team & security](/dashboard/team-security)). Each tenant can bring their own
-Stripe/Razorpay account. Tax providers (TaxJar/Avalara), CRM (HubSpot), storage
-(S3/MinIO), and the experimental gateways (GoCardless/Adyen) are **operator-level**
-— set once for the whole deployment via the environment variables above.
+gateway account. Tax providers (TaxJar/Avalara), CRM (HubSpot), storage
+(S3/MinIO), and Adyen (experimental; webhook handler on `POST /webhooks/adyen`
+with `ADYEN_HMAC_KEY`) are **operator-level** — set once for the whole
+deployment via environment variables.
 
 ## Residency guarantees
 
