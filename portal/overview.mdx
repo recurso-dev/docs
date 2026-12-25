@@ -70,6 +70,8 @@ All data endpoints require the `portal_session` cookie set by
 | `GET /portal/api/invoices` | Their invoices |
 | `GET /portal/api/invoices/{id}/pdf` | Download an invoice PDF |
 | `POST /portal/api/payment-method/setup-intent` | Start a card update (Stripe) |
+| `POST /portal/api/payment-method/bank-setup-intent` | Start a US bank account (ACH) setup (Stripe, instant + micro-deposit fallback) |
+| `POST /portal/api/payment-method/confirm` | Finalize a confirmed card or ACH SetupIntent |
 | `POST /portal/api/payment-method/mandate` | Re-authorize a UPI AutoPay mandate |
 | `POST /portal/api/invoices/{id}/dispute` | Raise a dispute on an invoice |
 | `POST /portal/api/redeem` | Redeem a gift code |
@@ -77,15 +79,15 @@ All data endpoints require the `portal_session` cookie set by
 
 ## Branding & configuration
 
-Portal branding (logo, colors, support email) and which self-service
-actions are exposed are **dashboard settings**, not API calls — configure
-them under **Settings → Portal** in the Recurso dashboard. There is no
-`/v1/settings/portal` endpoint.
+Invoice/document branding (company name, logo, address, footer notes) is
+configured under **Settings → Invoice branding** in the Recurso dashboard.
+There is no `/v1/settings/portal` endpoint.
 
 ## Security
 
 - **Time-limited magic links** — single-use tokens, short expiry.
-- **Session cookie** — `portal_session`, valid 7 days.
+- **Session cookie + CSRF** — `portal_session` (httpOnly, valid 7 days) paired
+  with the double-submit `portal_csrf` cookie for state-changing requests.
 - **Email-enumeration safe** — `/portal/auth/request` always responds
   positively, whether or not the email exists.
 - **Audit trail** — portal actions land in the append-only audit log.

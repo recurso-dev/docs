@@ -1,6 +1,6 @@
 ---
 title: "Set Up ACH Bank Debits (US)"
-description: "Collect US payments by bank debit — lower fees than cards, with instant bank verification and automatic handling of returns."
+description: "Collect US payments by bank debit — lower fees than cards, with instant Financial Connections verification, automatic micro-deposit fallback, and return handling."
 ---
 
 ## How ACH debits work
@@ -40,8 +40,12 @@ without moving real money.
 
 In the [customer portal](/portal/self-service), the payment-method page offers
 **Card** or **US bank account (ACH)**. Choosing the bank option launches
-Stripe Financial Connections: the customer logs into their bank and the account
-is verified **instantly** — no micro-deposit waiting period. The verified
+Stripe Financial Connections using `verification_method: "automatic"`: banks
+that support instant verification are verified right away, and banks that don't
+automatically fall back to micro-deposits. When micro-deposits are required,
+the portal collects either the two-cent deposit amounts or the 6-character
+descriptor code (starting with `SM`) directly with Stripe — or links to
+Stripe's hosted verification page so the buyer can finish later. The verified
 account is saved for off-session charges, like a saved card.
 
 ## Step 3: Invoices collect by bank debit
